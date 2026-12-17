@@ -52,7 +52,6 @@ const cobekImgMap = {
   'kol': kolLepas,
 }
 
-const uang = ref(50000)
 const pesan = ref('Drag tahu mentah ke wajan')
 const lagiGoreng = ref(0)
 const tahuMatangStok = ref(0)
@@ -157,16 +156,6 @@ function tambahKeCobek(id) {
   }
 }
 
-function jual() {
-  if (!bisaJual.value) return
-  let harga = 8000
-  if (packingIsi.value.includes('stik')) harga = 10000
-  if (packingIsi.value.includes('plastik')) harga = 11000
-  uang.value += harga
-  kocekJadi.value--
-  packingIsi.value = []
-  pesan.value = `Terjual +Rp${harga.toLocaleString('id-ID')}`
-}
 </script>
 
 <template>
